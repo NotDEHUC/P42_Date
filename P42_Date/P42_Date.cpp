@@ -11,9 +11,15 @@ public:
     Date(int day, int month, int year) : day{ day }, month{ month }, year{ year } {}
     Date() : Date(0, 0, 0) {}
 
-    friend Date operator+(Date& date, int a) {
-        date.day += a;
-        return date;
+    Date& operator++() {
+        ++day;
+        return *this;
+    }
+
+    Date operator++(int) {
+        Date temp = *this;
+        ++day;
+        return temp;
     }
 
     void increaseDay() {
@@ -23,4 +29,6 @@ public:
 int main()
 {
     Date d{1, 2, 3};
+
+    d++;
 }
